@@ -218,27 +218,41 @@ Edit `.env.local` and add your Weather-AI API key:
 EXPO_PUBLIC_WEATHER_AI_API_KEY=wai_your_api_key_here
 ```
 
+**Note**: You may notice `android/` and `ios/` folders appear locally after running certain commands. These are auto-generated and properly git-ignored. Other developers don't need these folders - they'll be regenerated when needed.
+
 ### Development
 
-**Start development server**
+**Option 1: Development Mode (Recommended for active development)**
+
+This uses Expo Go for quick iteration without native builds:
+
 ```bash
+# Start the development server
 npm start
 ```
 
-**Run on iOS Simulator**
-```bash
-npm run ios
-```
+Then choose one of these options:
+- **Press `i`** - Opens in iOS Simulator (Mac only)
+- **Press `a`** - Opens in Android Emulator
+- **Scan QR code** - Install Expo Go on your physical device and scan the QR code
+- **Enter URL manually** - Enter the URL shown in Expo Go app on your device
 
-**Run on Android Emulator**
+**Option 2: Native Build Mode**
+
+For testing native modules or production builds:
+
 ```bash
+# Generate native code (required for first-time native builds)
+npm run prebuild:android
+
+# Run on iOS Simulator (Mac only, requires prebuild)
+npm run ios
+
+# Run on Android Emulator (requires prebuild)
 npm run android
 ```
 
-**Run on physical device**
-1. Install Expo Go app on your device
-2. Scan QR code from terminal
-3. Or enter URL manually in Expo Go
+**Note**: The `android` and `ios` folders are git-ignored and will be generated locally when you run prebuild commands.
 
 ### Type Checking
 
@@ -248,7 +262,23 @@ npm run typecheck
 
 ## 📦 Building for Production
 
-### Android APK Build
+### Quick Build with EAS (Recommended)
+
+**For both iOS and Android, use Expo Application Services (EAS):**
+
+```bash
+# Build for Android
+eas build --platform android
+
+# Build for iOS (requires Apple Developer account)
+eas build --platform ios
+```
+
+This is the simplest approach and handles code signing automatically.
+
+### Local Android Build
+
+If you need to build locally:
 
 **Generate native Android files**
 ```bash
@@ -261,13 +291,7 @@ npm run build:android:debug
 ```
 Output: `android/app/build/outputs/apk/debug/app-debug.apk`
 
-### iOS Build
-
-For iOS, use EAS Build service:
-
-```bash
-eas build --platform ios
-```
+**Note**: Local iOS builds are complex and require Xcode, Apple Developer account, and proper provisioning profiles. EAS Build is strongly recommended for iOS.
 
 ### Configuration Files
 
