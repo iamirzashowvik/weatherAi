@@ -1,0 +1,39 @@
+{
+  "expo": {
+    "name": "Weather-AI Companion",
+    "slug": "weatherai",
+    "scheme": "weatherai",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "bundleIdentifier": "com.mirzashowvik.weatheraicompanion",
+      "supportsTablet": true,
+      "appleTeamId": "7SVXUY55A3"
+    },
+    "android": {
+      "package": "com.mirzashowvik.weatheraicompanion",
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION"
+      ],
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "1ba0a6e0-1770-404f-b825-9de2d80332d5"
+      }
+    },
+    "owner": "mirzashowvik"
+  }
+}

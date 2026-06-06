@@ -1,0 +1,13 @@
+node_modules/
+expo/
+.android/
+.ios/
+.web/
+build/
+dist/
+coverage/
+*.apk
+*.ipa
+.env.local
+.env.*.local
+package-lock.json
